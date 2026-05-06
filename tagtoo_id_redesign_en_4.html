@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tagtoo Indonesia — Website Redesign Brief (EN)</title>
+<style>
+  :root {
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --gray-bg: #F8F8F6;
+    --gray-border: #E2E2DE;
+    --gray-text: #666663;
+    --text: #1a1a18;
+    --white: #ffffff;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #F4F3EF; color: var(--text); font-size: 14px; line-height: 1.7; }
+  
+  /* Layout */
+  .page { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+  
+  /* Header */
+  .page-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--gray-border); }
+  .page-header .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .page-header h1 { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .page-header .subtitle { font-size: 14px; color: var(--gray-text); }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--gray-border); color: var(--gray-text); background: var(--white); }
+
+  /* Nav */
+  .toc { background: var(--white); border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 32px; }
+  .toc-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-text); margin-bottom: 10px; }
+  .toc-list { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; }
+  .toc-list a { font-size: 13px; color: var(--blue); text-decoration: none; }
+  .toc-list a:hover { text-decoration: underline; }
+
+  /* Section */
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .section-num { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: white; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .section-title { font-size: 18px; font-weight: 700; color: var(--text); }
+
+  /* Card */
+  .card { background: var(--white); border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px; }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 4px; }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-coral { background: var(--coral-light); color: var(--coral); }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .feat-list { list-style: none; }
+  .feat-list li { font-size: 13px; color: #555552; padding: 4px 0 4px 16px; position: relative; border-bottom: 1px solid #F0F0EC; }
+  .feat-list li:last-child { border-bottom: none; }
+  .feat-list li::before { content: "–"; position: absolute; left: 0; color: #BBBBB6; }
+  .feat-list strong { color: var(--text); font-weight: 600; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--gray-border); color: var(--gray-text); }
+
+  /* Alert box */
+  .alert { border-left: 3px solid var(--blue-mid); background: var(--blue-light); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 16px; margin-bottom: 12px; }
+  .alert.warn { border-left-color: #D85A30; background: var(--coral-light); }
+  .alert p { font-size: 13px; color: #333330; line-height: 1.6; }
+  .alert strong { font-weight: 600; color: var(--text); }
+
+  /* Priority rows */
+  .priority-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--gray-border); }
+  .priority-item:last-child { border-bottom: none; }
+  .p-num { font-size: 22px; font-weight: 700; color: #DDDDD8; min-width: 36px; line-height: 1.2; }
+  .p-body {}
+  .p-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .p-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .p-ref { font-size: 11px; color: #AAAAAA; margin-top: 5px; }
+  code { font-family: monospace; font-size: 12px; background: #EEEEE9; padding: 1px 5px; border-radius: 3px; color: #444441; }
+
+  /* Spec grid */
+  .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .spec-cell { background: var(--gray-bg); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .spec-label { font-size: 11px; color: var(--gray-text); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .spec-val { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+  /* Conclusion box */
+  .conclusion { background: var(--text); color: #E8E8E3; border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px; }
+  .conclusion p { font-size: 14px; line-height: 1.8; }
+  .conclusion strong { color: #fff; }
+
+  /* ============================
+     GOOGLE SHEETS SECTION
+     ============================ */
+  .sheets-section { background: var(--white); border: 2px solid var(--blue-mid); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+  .sheets-header { background: var(--blue); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .sheets-header-left { display: flex; align-items: center; gap: 10px; }
+  .sheets-icon { width: 28px; height: 28px; background: #34A853; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sheets-icon svg { width: 16px; height: 16px; }
+  .sheets-title { font-size: 14px; font-weight: 600; color: white; }
+  .sheets-subtitle { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+  .sheets-btn { font-size: 12px; font-weight: 600; padding: 6px 14px; background: white; color: var(--blue); border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .sheets-btn:hover { background: #E8F0FD; }
+
+  .sheets-body { padding: 0; }
+  .sheet-tab-row { display: flex; border-bottom: 1px solid var(--gray-border); background: #F8F8F6; overflow-x: auto; }
+  .sheet-tab { padding: 8px 16px; font-size: 12px; font-weight: 500; color: var(--gray-text); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sheet-tab.active { color: var(--blue); border-bottom-color: var(--blue); background: white; }
+  
+  .sheet-content { display: none; padding: 0; }
+  .sheet-content.active { display: block; }
+  
+  .sheet-table-wrap { overflow-x: auto; }
+  .sheet-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sheet-table th { background: #E8F0FD; color: var(--blue); font-weight: 600; text-align: left; padding: 8px 12px; border: 1px solid #C5D9F1; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .sheet-table td { padding: 8px 12px; border: 1px solid #EBEBEB; color: var(--text); vertical-align: top; }
+  .sheet-table tr:nth-child(even) td { background: #FAFAFA; }
+  .sheet-table tr:hover td { background: #F0F6FF; }
+  .cell-input { width: 100%; border: none; background: transparent; font-size: 12px; color: var(--text); font-family: inherit; resize: none; outline: none; cursor: text; min-height: 20px; }
+  .cell-input:focus { background: #FFFDE7; border-radius: 2px; }
+  .cell-placeholder { color: #BBBBBB; font-style: italic; font-size: 11px; }
+  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .status-todo { background: #DDDDDD; }
+  .status-wip { background: #F5A623; }
+  .status-done { background: #34A853; }
+  .status-select { border: 1px solid var(--gray-border); border-radius: 3px; font-size: 11px; padding: 2px 6px; background: white; cursor: pointer; width: 100%; }
+
+  .sheets-footer { padding: 12px 20px; background: #F8F8F6; border-top: 1px solid var(--gray-border); display: flex; align-items: center; justify-content: space-between; }
+  .sheets-footer p { font-size: 11px; color: var(--gray-text); }
+  .copy-btn { font-size: 11px; padding: 5px 12px; background: var(--blue); color: white; border: none; border-radius: 4px; cursor: pointer; }
+  .copy-btn:hover { background: var(--blue-mid); }
+
+  /* Wireframe mini-preview */
+  .wireframe-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 8px; }
+  .wf-line { height: 5px; background: var(--gray-border); border-radius: 2px; }
+
+  /* Print */
+  @media print {
+    body { background: white; font-size: 12px; }
+    .page { padding: 20px; }
+    .no-print { display: none; }
+    .sheets-section { border: 1px solid #ccc; }
+    .sheet-table td { padding: 5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="eyebrow">Tagtoo Indonesia</div>
+    <h1>Website Redesign Brief</h1>
+    <p class="subtitle">Competitor analysis · Design direction · Dev specs · ID team content planning</p>
+    <div class="meta-pills">
+      <span class="pill">Target: tagtoo.com/id</span>
+      <span class="pill">Platform priority: Mobile-first</span>
+      <span class="pill">Language: Bahasa Indonesia</span>
+      <span class="pill">Benchmarks: i-dac · DGTraffic · Bounche</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc no-print">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#current">01 Current Issues</a></li>
+      <li><a href="#competitor">02 Competitor Analysis</a></li>
+      <li><a href="#wireframe">03 Page Framework</a></li>
+      <li><a href="#specs">04 Tech Specs</a></li>
+      <li><a href="#content">05 Content Planning</a></li>
+      <li><a href="#conclusion">06 Key Takeaway</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1: CURRENT -->
+  <div class="section" id="current">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Current Issues: tagtoo.com/id</div>
+    </div>
+    <div class="alert warn">
+      <p><strong>The current page is missing all core elements and a full redesign is recommended.</strong> A first-time Indonesian brand visitor cannot determine what Tagtoo offers within 10 seconds.</p>
+    </div>
+    <div class="card">
+      <ul class="feat-list">
+        <li>Outdated layout — plain text + logo arrangement with <strong>no visual hierarchy</strong></li>
+        <li>Hero section has only a single tagline — <strong>fails to communicate brand value</strong></li>
+        <li>Client logos displayed as a single static image, not an interactive ticker</li>
+        <li>No case study or success story section whatsoever</li>
+        <li>No social proof indicators (awards, client count, years of service)</li>
+        <li>Unclear CTA — visitors don't know what to do next</li>
+        <li>No breakdown of services; the ID market requires local-language content</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 2: COMPETITOR -->
+  <div class="section" id="competitor">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Competitor Analysis</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-blue">i-dac Indonesia</span>
+        <span class="card-title">i-dacindonesia.com/work</span>
+      </div>
+      <ul class="feat-list">
+        <li><strong>Work portfolio as the centrepiece</strong> — each case has a full hero image, title, and client name</li>
+        <li>Awards section organised by year (2020–2025), listing all wins — <strong>builds credibility</strong></li>
+        <li>Dark colour palette, large full-width imagery, restrained copy — strong visual impact</li>
+        <li>Each case has its own URL — good for SEO and sharing</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Full-width imagery</span><span class="tag">Portfolio-driven</span><span class="tag">Awards showcase</span><span class="tag">Dark theme</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-teal">DGTraffic</span>
+        <span class="card-title">dgtraffic.com</span>
+      </div>
+      <ul class="feat-list">
+        <li>Hero uses animated numbers as trust anchors: <strong>"900+ Clients", "Founded in 2009"</strong></li>
+        <li>Case studies use card format, each tagged by service type (Creative / KOL / Campaign)</li>
+        <li>Services split into Creative + Performance with sub-service descriptions</li>
+        <li>Brand colour orange-red (#F2634A) on black — <strong>high brand recognition</strong></li>
+        <li>Nav bar displays numbers directly: "Clients /900+", "Insights /8"</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Number anchors</span><span class="tag">Case cards + tags</span><span class="tag">Service categories</span><span class="tag">Bold colour</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-amber">Bounche</span>
+        <span class="card-title">bounche.com/about</span>
+      </div>
+      <ul class="feat-list">
+        <li>Clear About page structure: Company intro → Vision/Mission → Team → Services → Clients</li>
+        <li><strong>Client logo grid lists 20+ brands</strong> (Pocari Sweat, Singapore Airlines, Changi Airport)</li>
+        <li>Three service pillars: Creative Marketing / Digital Marketing / Software, each with a CTA</li>
+        <li>Team section emphasises diverse skills — <strong>conveys professionalism</strong></li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Clear structure</span><span class="tag">Client logo grid</span><span class="tag">Team overview</span><span class="tag">3-pillar services</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WIREFRAME -->
+  <div class="section" id="wireframe">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Page Framework (click each section to view notes)</div>
+    </div>
+
+    <!-- Visual wireframe: phone + callouts side by side -->
+    <style>
+      .wf-layout { display: flex; gap: 32px; align-items: flex-start; }
+      .wf-phone-col { flex: 0 0 220px; }
+      .wf-anno-col { flex: 1; }
+      .phone-frame { background: #1C1C1E; border-radius: 28px; padding: 10px; box-shadow: 0 0 0 1px #333; }
+      .phone-screen { background: #fff; border-radius: 20px; overflow: hidden; }
+      .anno-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-border); cursor: pointer; transition: background 0.12s; border-radius: 6px; }
+      .anno-item:last-child { border-bottom: none; }
+      .anno-item:hover { background: #F0F6FF; padding-left: 8px; }
+      .anno-item.active { background: #EEF5FF; padding-left: 8px; }
+      .anno-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; flex-shrink: 0; margin-top: 2px; }
+      .anno-body { flex: 1; }
+      .anno-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+      .anno-desc { font-size: 12px; color: var(--gray-text); line-height: 1.55; }
+      .anno-ref { font-size: 11px; color: #AAAAAA; margin-top: 4px; font-style: italic; }
+      /* Highlight active section in SVG */
+      .wf-section { cursor: pointer; transition: opacity 0.15s; }
+      .wf-section:hover { opacity: 0.82; }
+      .wf-section.dimmed { opacity: 0.35; }
+      @media (max-width: 600px) {
+        .wf-layout { flex-direction: column; }
+        .wf-phone-col { flex: none; width: 100%; display: flex; justify-content: center; }
+        .wf-phone-col .phone-frame { width: 220px; }
+      }
+    </style>
+
+    <div class="wf-layout">
+      <!-- LEFT: Phone mockup as SVG -->
+      <div class="wf-phone-col">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <svg width="200" viewBox="0 0 200 820" xmlns="http://www.w3.org/2000/svg" id="wfSvg">
+
+              <!-- ── SECTION 0: NAV ── -->
+              <g class="wf-section" id="svgS0" onclick="highlightSection(0)">
+                <rect x="0" y="0" width="200" height="28" fill="#FFFFFF"/>
+                <rect x="12" y="9" width="32" height="8" rx="2" fill="#185FA5"/>
+                <rect x="120" y="10" width="22" height="6" rx="2" fill="#E2E2DE"/>
+                <rect x="148" y="10" width="22" height="6" rx="2" fill="#E2E2DE"/>
+                <rect x="176" y="8" width="14" height="10" rx="2" fill="#378ADD"/>
+              </g>
+
+              <!-- ── SECTION 1: HERO ── -->
+              <g class="wf-section" id="svgS1" onclick="highlightSection(1)">
+                <rect x="0" y="28" width="200" height="160" fill="#111827"/>
+                <!-- badge -->
+                <rect x="12" y="40" width="56" height="12" rx="6" fill="#1E3A5F"/>
+                <text x="40" y="50" font-family="Arial" font-size="7" fill="#85B7EB" text-anchor="middle">TAGTOO INDONESIA</text>
+                <!-- H1 -->
+                <rect x="12" y="60" width="130" height="10" rx="2" fill="#FFFFFF" opacity="0.85"/>
+                <rect x="12" y="74" width="100" height="8" rx="2" fill="#FFFFFF" opacity="0.5"/>
+                <!-- subtext -->
+                <rect x="12" y="88" width="110" height="5" rx="1" fill="#6B7FA3"/>
+                <rect x="12" y="96" width="85" height="5" rx="1" fill="#6B7FA3"/>
+                <!-- CTA button -->
+                <rect x="12" y="108" width="70" height="20" rx="4" fill="#378ADD"/>
+                <text x="47" y="122" font-family="Arial" font-size="7.5" fill="white" text-anchor="middle" font-weight="bold">Hubungi Kami →</text>
+                <!-- Stats row -->
+                <rect x="12" y="140" width="52" height="36" rx="4" fill="#1E3A5F"/>
+                <text x="38" y="156" font-family="Arial" font-size="11" fill="white" text-anchor="middle" font-weight="bold">50+</text>
+                <text x="38" y="168" font-family="Arial" font-size="6" fill="#85B7EB" text-anchor="middle">Clients</text>
+                <rect x="74" y="140" width="52" height="36" rx="4" fill="#1E3A5F"/>
+                <text x="100" y="156" font-family="Arial" font-size="11" fill="white" text-anchor="middle" font-weight="bold">6yr</text>
+                <text x="100" y="168" font-family="Arial" font-size="6" fill="#85B7EB" text-anchor="middle">Experience</text>
+                <rect x="136" y="140" width="52" height="36" rx="4" fill="#1E3A5F"/>
+                <text x="162" y="156" font-family="Arial" font-size="11" fill="white" text-anchor="middle" font-weight="bold">3</text>
+                <text x="162" y="168" font-family="Arial" font-size="6" fill="#85B7EB" text-anchor="middle">SEA Markets</text>
+              </g>
+
+              <!-- ── SECTION 2: TICKER ── -->
+              <g class="wf-section" id="svgS2" onclick="highlightSection(2)">
+                <rect x="0" y="188" width="200" height="40" fill="#F8F8F6"/>
+                <text x="100" y="200" font-family="Arial" font-size="6.5" fill="#AAAAAA" text-anchor="middle">CLIENT LOGOS</text>
+                <rect x="10" y="204" width="34" height="16" rx="3" fill="#E2E2DE"/>
+                <rect x="50" y="204" width="34" height="16" rx="3" fill="#E2E2DE"/>
+                <rect x="90" y="204" width="34" height="16" rx="3" fill="#E2E2DE"/>
+                <rect x="130" y="204" width="34" height="16" rx="3" fill="#E2E2DE"/>
+                <rect x="170" y="204" width="20" height="16" rx="3" fill="#EEEEEE" opacity="0.5"/>
+              </g>
+
+              <!-- ── SECTION 3: SERVICES ── -->
+              <g class="wf-section" id="svgS3" onclick="highlightSection(3)">
+                <rect x="0" y="228" width="200" height="130" fill="#FFFFFF"/>
+                <text x="100" y="244" font-family="Arial" font-size="8" fill="#185FA5" text-anchor="middle" font-weight="bold">Our Services</text>
+                <rect x="8" y="250" width="56" height="98" rx="6" fill="#EEF5FF" stroke="#C5D9F1" stroke-width="0.8"/>
+                <rect x="18" y="260" width="18" height="18" rx="4" fill="#378ADD" opacity="0.7"/>
+                <rect x="14" y="283" width="44" height="6" rx="2" fill="#185FA5" opacity="0.8"/>
+                <rect x="14" y="293" width="40" height="4" rx="1" fill="#AAC4E0"/>
+                <rect x="14" y="301" width="35" height="4" rx="1" fill="#AAC4E0"/>
+                <rect x="14" y="309" width="30" height="4" rx="1" fill="#AAC4E0"/>
+                <text x="36" y="342" font-family="Arial" font-size="6.5" fill="#185FA5" text-anchor="middle">Perf Mktg →</text>
+                <rect x="72" y="250" width="56" height="98" rx="6" fill="#E8F5EE" stroke="#A8D9C0" stroke-width="0.8"/>
+                <rect x="82" y="260" width="18" height="18" rx="4" fill="#1D9E75" opacity="0.7"/>
+                <rect x="78" y="283" width="44" height="6" rx="2" fill="#0F6E56" opacity="0.8"/>
+                <rect x="78" y="293" width="40" height="4" rx="1" fill="#7EC9A8"/>
+                <rect x="78" y="301" width="35" height="4" rx="1" fill="#7EC9A8"/>
+                <rect x="78" y="309" width="30" height="4" rx="1" fill="#7EC9A8"/>
+                <text x="100" y="342" font-family="Arial" font-size="6.5" fill="#0F6E56" text-anchor="middle">Brand Ads →</text>
+                <rect x="136" y="250" width="56" height="98" rx="6" fill="#FEF3DC" stroke="#F5D48A" stroke-width="0.8"/>
+                <rect x="146" y="260" width="18" height="18" rx="4" fill="#EF9F27" opacity="0.7"/>
+                <rect x="142" y="283" width="44" height="6" rx="2" fill="#854F0B" opacity="0.8"/>
+                <rect x="142" y="293" width="40" height="4" rx="1" fill="#E8C070"/>
+                <rect x="142" y="301" width="35" height="4" rx="1" fill="#E8C070"/>
+                <rect x="142" y="309" width="30" height="4" rx="1" fill="#E8C070"/>
+                <text x="164" y="342" font-family="Arial" font-size="6.5" fill="#854F0B" text-anchor="middle">KOL Mktg →</text>
+              </g>
+
+              <!-- ── SECTION 4: CASE STUDIES ── -->
+              <g class="wf-section" id="svgS4" onclick="highlightSection(4)">
+                <rect x="0" y="358" width="200" height="160" fill="#F8F8F6"/>
+                <text x="100" y="374" font-family="Arial" font-size="8" fill="#185FA5" text-anchor="middle" font-weight="bold">Case Studies</text>
+                <!-- card 1 -->
+                <rect x="8" y="380" width="88" height="128" rx="6" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="0.8"/>
+                <rect x="8" y="380" width="88" height="58" rx="6" fill="#B5D4F4"/>
+                <rect x="8" y="414" width="88" height="24" rx="0" fill="#B5D4F4"/>
+                <text x="52" y="406" font-family="Arial" font-size="7" fill="#0C447C" text-anchor="middle" font-weight="bold">Client A</text>
+                <rect x="14" y="444" width="30" height="10" rx="4" fill="#E6F1FB"/>
+                <text x="29" y="452" font-family="Arial" font-size="6" fill="#185FA5" text-anchor="middle">Perf</text>
+                <rect x="14" y="458" width="70" height="5" rx="1" fill="#DDDDDD"/>
+                <rect x="14" y="467" width="50" height="5" rx="1" fill="#DDDDDD"/>
+                <rect x="14" y="492" width="40" height="10" rx="3" fill="#378ADD" opacity="0.15"/>
+                <text x="34" y="500" font-family="Arial" font-size="6" fill="#185FA5" text-anchor="middle">Lihat →</text>
+                <!-- card 2 -->
+                <rect x="104" y="380" width="88" height="128" rx="6" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="0.8"/>
+                <rect x="104" y="380" width="88" height="58" rx="6" fill="#F0997B"/>
+                <rect x="104" y="414" width="88" height="24" rx="0" fill="#F0997B"/>
+                <text x="148" y="406" font-family="Arial" font-size="7" fill="#4A1B0C" text-anchor="middle" font-weight="bold">Client B</text>
+                <rect x="110" y="444" width="26" height="10" rx="4" fill="#E1F5EE"/>
+                <text x="123" y="452" font-family="Arial" font-size="6" fill="#0F6E56" text-anchor="middle">KOL</text>
+                <rect x="110" y="458" width="70" height="5" rx="1" fill="#DDDDDD"/>
+                <rect x="110" y="467" width="50" height="5" rx="1" fill="#DDDDDD"/>
+                <rect x="110" y="492" width="40" height="10" rx="3" fill="#378ADD" opacity="0.15"/>
+                <text x="130" y="500" font-family="Arial" font-size="6" fill="#185FA5" text-anchor="middle">Lihat →</text>
+              </g>
+
+              <!-- ── SECTION 5: WHY TAGTOO ── -->
+              <g class="wf-section" id="svgS5" onclick="highlightSection(5)">
+                <rect x="0" y="518" width="200" height="120" fill="#FFFFFF"/>
+                <text x="100" y="534" font-family="Arial" font-size="8" fill="#185FA5" text-anchor="middle" font-weight="bold">Why Tagtoo?</text>
+                <!-- pill 1 -->
+                <rect x="12" y="542" width="176" height="26" rx="6" fill="#EEF5FF" stroke="#C5D9F1" stroke-width="0.8"/>
+                <rect x="20" y="549" width="12" height="12" rx="2" fill="#378ADD"/>
+                <text x="40" y="558" font-family="Arial" font-size="7" fill="#185FA5" font-weight="bold">AI-powered Ads</text>
+                <rect x="100" y="553" width="80" height="4" rx="1" fill="#B5D4F4"/>
+                <!-- pill 2 -->
+                <rect x="12" y="574" width="176" height="26" rx="6" fill="#E8F5EE" stroke="#A8D9C0" stroke-width="0.8"/>
+                <rect x="20" y="581" width="12" height="12" rx="2" fill="#1D9E75"/>
+                <text x="40" y="590" font-family="Arial" font-size="7" fill="#0F6E56" font-weight="bold">Multi-platform</text>
+                <rect x="100" y="585" width="75" height="4" rx="1" fill="#9FE1CB"/>
+                <!-- pill 3 -->
+                <rect x="12" y="606" width="176" height="26" rx="6" fill="#FEF3DC" stroke="#F5D48A" stroke-width="0.8"/>
+                <rect x="20" y="613" width="12" height="12" rx="2" fill="#EF9F27"/>
+                <text x="40" y="622" font-family="Arial" font-size="7" fill="#854F0B" font-weight="bold">Local Team Jakarta</text>
+                <rect x="126" y="617" width="55" height="4" rx="1" fill="#FAC775"/>
+              </g>
+
+              <!-- ── SECTION 6: CONTACT ── -->
+              <g class="wf-section" id="svgS6" onclick="highlightSection(6)">
+                <rect x="0" y="638" width="200" height="182" fill="#F4F3EF"/>
+                <text x="100" y="654" font-family="Arial" font-size="8" fill="#185FA5" text-anchor="middle" font-weight="bold">Hubungi Kami</text>
+                <!-- form fields -->
+                <rect x="12" y="660" width="176" height="18" rx="4" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="0.8"/>
+                <text x="20" y="672" font-family="Arial" font-size="6.5" fill="#BBBBBB">Nama Anda</text>
+                <rect x="12" y="684" width="176" height="18" rx="4" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="0.8"/>
+                <text x="20" y="696" font-family="Arial" font-size="6.5" fill="#BBBBBB">Nama Perusahaan</text>
+                <rect x="12" y="708" width="176" height="30" rx="4" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="0.8"/>
+                <text x="20" y="720" font-family="Arial" font-size="6.5" fill="#BBBBBB">Kebutuhan Anda...</text>
+                <!-- submit -->
+                <rect x="12" y="744" width="176" height="20" rx="4" fill="#185FA5"/>
+                <text x="100" y="757" font-family="Arial" font-size="7.5" fill="white" text-anchor="middle" font-weight="bold">Kirim Pesan</text>
+                <!-- whatsapp -->
+                <rect x="12" y="770" width="176" height="20" rx="4" fill="#25D366" opacity="0.15" stroke="#25D366" stroke-width="0.8"/>
+                <text x="100" y="783" font-family="Arial" font-size="7.5" fill="#128C7E" text-anchor="middle" font-weight="bold">WhatsApp Langsung</text>
+                <!-- footer -->
+                <rect x="0" y="796" width="200" height="24" fill="#1C1C1E"/>
+                <text x="100" y="811" font-family="Arial" font-size="6" fill="#888888" text-anchor="middle">Jakarta · Instagram · LinkedIn · © 2026 Tagtoo</text>
+              </g>
+
+              <!-- Active highlight ring — initially on Hero -->
+              <rect id="hlRect" x="0" y="28" width="200" height="160" fill="none" stroke="#378ADD" stroke-width="2.5" pointer-events="none"/>
+            </svg>
+          </div>
+        </div>
+        <p style="font-size:10px;color:#AAAAAA;text-align:center;margin-top:8px;">Click a section to view notes</p>
+      </div>
+
+      <!-- RIGHT: Annotation list -->
+      <div class="wf-anno-col">
+        <div id="annoList">
+          <div class="anno-item active" id="anno1" onclick="highlightSection(1)">
+            <div class="anno-dot" style="background:#111827;">01</div>
+            <div class="anno-body">
+              <div class="anno-title">Hero Section</div>
+              <div class="anno-desc">Dark background + headline + subheadline, with a <code style="font-size:11px;background:#EEE;padding:1px 4px;border-radius:3px;">counter animation</code> showing client count, years of experience, and markets served. CTA button "Hubungi Kami" in brand blue for strong contrast.</div>
+              <div class="anno-ref">Ref: DGTraffic "900+ clients" number anchor + dark Hero</div>
+            </div>
+          </div>
+          <div class="anno-item" id="anno2" onclick="highlightSection(2)">
+            <div class="anno-dot" style="background:#888780;">02</div>
+            <div class="anno-body">
+              <div class="anno-title">Client Logo Ticker</div>
+              <div class="anno-desc">CSS infinite marquee — no JS library needed. Logos shown in greyscale, reveal colour on hover. Lets visitors instantly gauge client scale without reading text.</div>
+              <div class="anno-ref">Ref: Bounche client logo grid</div>
+            </div>
+          </div>
+          <div class="anno-item" id="anno3" onclick="highlightSection(3)">
+            <div class="anno-dot" style="background:#185FA5;">03</div>
+            <div class="anno-body">
+              <div class="anno-title">Services — 3-column cards</div>
+              <div class="anno-desc">Performance Marketing (blue) / Brand Ads (green) / KOL Marketing (amber). Each card: icon + title + 2–3 line description + CTA. Stacks to single column on mobile.</div>
+              <div class="anno-ref">Ref: Bounche 3-pillar structure + DGTraffic tag design</div>
+            </div>
+          </div>
+          <div class="anno-item" id="anno4" onclick="highlightSection(4)">
+            <div class="anno-dot" style="background:#378ADD;">04</div>
+            <div class="anno-body">
+              <div class="anno-title">Case Study Cards</div>
+              <div class="anno-desc">Thumbnail + client name + service tag + one-line summary. Click through to a dedicated case page. Tag colour maps to service type (blue=Perf, green=KOL, amber=Brand). Aim for 3–4 cases to start.</div>
+              <div class="anno-ref">Ref: i-dac work page + DGTraffic case format</div>
+            </div>
+          </div>
+          <div class="anno-item" id="anno5" onclick="highlightSection(5)">
+            <div class="anno-dot" style="background:#854F0B;">05</div>
+            <div class="anno-body">
+              <div class="anno-title">Why Tagtoo</div>
+              <div class="anno-desc">AI-powered / Multi-platform / Local Team displayed as three colour pills. This is Tagtoo's core differentiator from pure creative agencies — none of the benchmarks have this section. Copy to be provided by ID team in Bahasa Indonesia.</div>
+              <div class="anno-ref">Tagtoo-exclusive section — unique differentiator</div>
+            </div>
+          </div>
+          <div class="anno-item" id="anno6" onclick="highlightSection(6)">
+            <div class="anno-dot" style="background:#0F6E56;">06</div>
+            <div class="anno-body">
+              <div class="anno-title">Contact / CTA + Footer</div>
+              <div class="anno-desc">Contact form (name + company + message) + submit button, plus a WhatsApp quick-contact button (standard in the ID market). Footer includes Jakarta address, Instagram, and LinkedIn.</div>
+              <div class="anno-ref">Ref: DGTraffic Join Us form section</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    const sectionMap = {
+      1: { y: 28,  h: 160 },
+      2: { y: 188, h: 40  },
+      3: { y: 228, h: 130 },
+      4: { y: 358, h: 160 },
+      5: { y: 518, h: 120 },
+      6: { y: 638, h: 182 },
+    };
+    let activeSection = 1;
+    function highlightSection(i) {
+      if (!sectionMap[i]) return;
+      activeSection = i;
+      const { y, h } = sectionMap[i];
+      const hl = document.getElementById('hlRect');
+      hl.setAttribute('y', y);
+      hl.setAttribute('height', h);
+      document.querySelectorAll('.anno-item').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === i);
+      });
+    }
+    </script>
+
+  </div>
+
+  <!-- SECTION 4: TECH SPECS -->
+  <div class="section" id="specs">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Tech Specs</div>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-cell"><div class="spec-label">Language</div><div class="spec-val">Bahasa Indonesia primary, English toggle top-right</div></div>
+      <div class="spec-cell"><div class="spec-label">Brand colour</div><div class="spec-val">Tagtoo blue retained, paired with dark Hero</div></div>
+      <div class="spec-cell"><div class="spec-label">Animation</div><div class="spec-val">Counter animation + logo ticker (pure CSS)</div></div>
+      <div class="spec-cell"><div class="spec-label">Mobile</div><div class="spec-val">Mobile-first, 375px baseline</div></div>
+      <div class="spec-cell"><div class="spec-label">Performance</div><div class="spec-val">LCP &lt; 2.5s, PageSpeed &gt; 80</div></div>
+      <div class="spec-cell"><div class="spec-label">Image format</div><div class="spec-val">WebP; logos require 2x resolution</div></div>
+      <div class="spec-cell"><div class="spec-label">SEO</div><div class="spec-val">Each case study gets its own URL + meta tag</div></div>
+      <div class="spec-cell"><div class="spec-label">Contact</div><div class="spec-val">Form + WhatsApp quick-contact button</div></div>
+      <div class="spec-cell"><div class="spec-label">Analytics</div><div class="spec-val">Retain existing GTM, add GA4 event tracking</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CONTENT PLANNING TABLE -->
+  <div class="section" id="content">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">ID Team — Content Planning Table</div>
+    </div>
+
+    <div class="alert">
+      <p><strong>For ID team (Ranti):</strong> Fill in the Google Sheet below directly — changes save automatically and are visible to everyone with the link. Use the field guide below the Sheet to know what to write in each column.</p>
+    </div>
+
+    <!-- Sheet link card — iframe embed blocked by Google's X-Frame-Options policy -->
+    <div style="background:var(--white); border:2px solid var(--blue-mid); border-radius:var(--radius); overflow:hidden; margin-bottom:20px;">
+      <div style="background:var(--blue); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:26px; height:26px; background:#34A853; border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg viewBox="0 0 24 24" fill="none" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2" fill="#34A853"/><rect x="7" y="7" width="10" height="2" fill="white"/><rect x="7" y="11" width="10" height="2" fill="white"/><rect x="7" y="15" width="7" height="2" fill="white"/></svg>
+          </div>
+          <div>
+            <div style="font-size:13px; font-weight:600; color:white;">Content Planning Table — Tagtoo ID Redesign</div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.6);">Live Google Sheet · changes save automatically · visible to all editors</div>
+          </div>
+        </div>
+        <a href="https://docs.google.com/spreadsheets/d/1R03YuIZ3o1iJ3U3Dbb_QYPfKXKy9rWEAcmaNF3IdoSw/edit" target="_blank" style="font-size:12px; font-weight:600; padding:5px 14px; background:white; color:var(--blue); border-radius:4px; text-decoration:none; white-space:nowrap;">Open to edit ↗</a>
+      </div>
+
+      <!-- Click-through panel -->
+      <a href="https://docs.google.com/spreadsheets/d/1R03YuIZ3o1iJ3U3Dbb_QYPfKXKy9rWEAcmaNF3IdoSw/edit" target="_blank" style="display:block; text-decoration:none; background:#F8F8F6; padding:32px 24px; text-align:center; transition:background 0.15s;" onmouseover="this.style.background='#EEF5FF'" onmouseout="this.style.background='#F8F8F6'">
+        <div style="width:52px; height:52px; background:#E6F1FB; border-radius:12px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#378ADD"/><rect x="7" y="8" width="10" height="1.8" rx="0.9" fill="white"/><rect x="7" y="12" width="10" height="1.8" rx="0.9" fill="white"/><rect x="7" y="16" width="6" height="1.8" rx="0.9" fill="white"/></svg>
+        </div>
+        <div style="font-size:15px; font-weight:600; color:var(--blue); margin-bottom:6px;">Click to open and fill in the Sheet</div>
+        <div style="font-size:12px; color:var(--gray-text); max-width:400px; margin:0 auto; line-height:1.7;">The Sheet has all 52 fields pre-filled with instructions. Open it, fill in your content, and changes are saved automatically. Use the field guide below as reference while you fill.</div>
+        <div style="margin-top:16px; display:inline-flex; align-items:center; gap:6px; background:var(--blue); color:white; font-size:13px; font-weight:600; padding:9px 20px; border-radius:6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" fill="#34A853"/><rect x="7" y="7" width="10" height="2" fill="white"/><rect x="7" y="11" width="10" height="2" fill="white"/><rect x="7" y="15" width="7" height="2" fill="white"/></svg>
+          Open Google Sheet ↗
+        </div>
+        <div style="margin-top:10px; font-size:11px; color:#AAAAAA;">52 fields across 6 sections · shared with anyone with the link</div>
+      </a>
+    </div>
+
+    <!-- Field guide — what to fill in each tab -->
+    <div style="background:var(--white); border:1px solid var(--gray-border); border-radius:var(--radius); padding:20px 24px;">
+      <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:var(--gray-text); margin-bottom:16px;">Field guide — what to fill in each tab</div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+
+        <div style="border:1px solid #C5D9F1; border-radius:var(--radius-sm); overflow:hidden;">
+          <div style="background:#185FA5; padding:7px 12px; font-size:12px; font-weight:600; color:white;">Tab 1 — Hero Section</div>
+          <div style="padding:10px 12px;">
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text); width:45%;">Main headline H1</td><td style="padding:4px 0 4px 8px; color:var(--text);">Bold brand statement, 5–8 words</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Subheadline H2</td><td style="padding:4px 0 4px 8px; color:var(--text);">1–2 sentences, what Tagtoo does</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">CTA button text</td><td style="padding:4px 0 4px 8px; color:var(--text);">e.g. "Hubungi Kami"</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Stat 1 — clients</td><td style="padding:4px 0 4px 8px; color:var(--text);">Number + label, e.g. "50+ Klien"</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Stat 2 — years</td><td style="padding:4px 0 4px 8px; color:var(--text);">e.g. "6 Tahun Pengalaman"</td></tr>
+              <tr><td style="padding:4px 0; color:var(--gray-text);">Stat 3 — markets</td><td style="padding:4px 0 4px 8px; color:var(--text);">e.g. "3 Pasar SEA"</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div style="border:1px solid #A8D9C0; border-radius:var(--radius-sm); overflow:hidden;">
+          <div style="background:#0F6E56; padding:7px 12px; font-size:12px; font-weight:600; color:white;">Tab 2 — Client Logos</div>
+          <div style="padding:10px 12px;">
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text); width:45%;">Client name</td><td style="padding:4px 0 4px 8px; color:var(--text);">Official brand name as it appears on logo</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Logo file</td><td style="padding:4px 0 4px 8px; color:var(--text);">Google Drive link to PNG/SVG (transparent bg)</td></tr>
+              <tr><td style="padding:4px 0; color:var(--gray-text);">Notes</td><td style="padding:4px 0 4px 8px; color:var(--text);">Permission status, any restrictions</td></tr>
+            </table>
+            <div style="margin-top:8px; font-size:11px; color:#0F6E56; background:#E1F5EE; padding:5px 8px; border-radius:3px;">Aim for 8–12 logos. Check client approval before displaying.</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid #C5D9F1; border-radius:var(--radius-sm); overflow:hidden;">
+          <div style="background:#185FA5; padding:7px 12px; font-size:12px; font-weight:600; color:white;">Tab 3 — Services</div>
+          <div style="padding:10px 12px;">
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text); width:45%;">Service name</td><td style="padding:4px 0 4px 8px; color:var(--text);">Performance Marketing / Brand Ads / KOL</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Description (ID)</td><td style="padding:4px 0 4px 8px; color:var(--text);">2–3 sentences in Bahasa Indonesia</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Description (EN)</td><td style="padding:4px 0 4px 8px; color:var(--text);">English version of the same text</td></tr>
+              <tr><td style="padding:4px 0; color:var(--gray-text);">CTA link</td><td style="padding:4px 0 4px 8px; color:var(--text);">URL for "Learn more" button, e.g. /services/kol</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div style="border:1px solid #F5D48A; border-radius:var(--radius-sm); overflow:hidden;">
+          <div style="background:#854F0B; padding:7px 12px; font-size:12px; font-weight:600; color:white;">Tab 4 — Case Studies</div>
+          <div style="padding:10px 12px;">
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text); width:45%;">Client name</td><td style="padding:4px 0 4px 8px; color:var(--text);">Brand name shown on the card</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Service type</td><td style="padding:4px 0 4px 8px; color:var(--text);">Performance / KOL / Brand / Mixed</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Summary</td><td style="padding:4px 0 4px 8px; color:var(--text);">1–2 sentences on results achieved</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Thumbnail</td><td style="padding:4px 0 4px 8px; color:var(--text);">Drive link, 800×450px recommended</td></tr>
+              <tr><td style="padding:4px 0; color:var(--gray-text);">Case page URL</td><td style="padding:4px 0 4px 8px; color:var(--text);">e.g. /work/bank-sinarmas</td></tr>
+            </table>
+            <div style="margin-top:8px; font-size:11px; color:#854F0B; background:#FAEEDA; padding:5px 8px; border-radius:3px;">Start with 3–4 strong cases. Each needs a dedicated page for SEO.</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid #C5D9F1; border-radius:var(--radius-sm); overflow:hidden;">
+          <div style="background:#185FA5; padding:7px 12px; font-size:12px; font-weight:600; color:white;">Tab 5 — Why Tagtoo</div>
+          <div style="padding:10px 12px;">
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text); width:45%;">Differentiator</td><td style="padding:4px 0 4px 8px; color:var(--text);">AI-powered / Multi-platform / Local Team</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Description (ID)</td><td style="padding:4px 0 4px 8px; color:var(--text);">1–2 sentences explaining the advantage</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Description (EN)</td><td style="padding:4px 0 4px 8px; color:var(--text);">English version</td></tr>
+              <tr><td style="padding:4px 0; color:var(--gray-text);">Data / evidence</td><td style="padding:4px 0 4px 8px; color:var(--text);">Stat or proof point, e.g. "ROAS +40%"</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div style="border:1px solid #A8D9C0; border-radius:var(--radius-sm); overflow:hidden;">
+          <div style="background:#0F6E56; padding:7px 12px; font-size:12px; font-weight:600; color:white;">Tab 6 — Contact</div>
+          <div style="padding:10px 12px;">
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text); width:45%;">Jakarta address</td><td style="padding:4px 0 4px 8px; color:var(--text);">Full address for footer + map</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">WhatsApp number</td><td style="padding:4px 0 4px 8px; color:var(--text);">+62 xxx xxxx xxxx (with country code)</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Contact email</td><td style="padding:4px 0 4px 8px; color:var(--text);">e.g. indonesia@tagtoo.org</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">Instagram</td><td style="padding:4px 0 4px 8px; color:var(--text);">@handle (without the @)</td></tr>
+              <tr style="border-bottom:1px solid var(--gray-border);"><td style="padding:4px 0; color:var(--gray-text);">LinkedIn</td><td style="padding:4px 0 4px 8px; color:var(--text);">Full URL linkedin.com/company/...</td></tr>
+              <tr><td style="padding:4px 0; color:var(--gray-text);">Form submission email</td><td style="padding:4px 0 4px 8px; color:var(--text);">Inbox that receives form enquiries</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end section#content -->
+
+  <!-- SECTION 6: CONCLUSION -->
+  <div class="section" id="conclusion">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Key Takeaway</div>
+    </div>
+    <div class="conclusion">
+      <p>What all three benchmarks share: <strong>full-width visuals + number anchors + case showcases + clear service categories.</strong><br>The current Tagtoo ID page is missing every single one of these.</p>
+      <br>
+      <p>Redesign goal: a first-time Indonesian brand visitor should understand "what Tagtoo does for me, which major clients they serve, and how to reach them" within 10 seconds.</p>
+    </div>
+    <div class="alert">
+      <p><strong>Suggested next steps:</strong> (1) ID team fills in the content table above → (2) Leon reviews copy direction → (3) Engineer builds to the framework → (4) Swap in final content and go live.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding-top: 16px; font-size:12px; color:#AAAAAA;">
+    Tagtoo Indonesia Website Redesign Brief · 2026
+  </div>
+
+</div>
+
+<script>
+  // Google Sheets embed
+  function updateEmbed(url) {
+    if (!url) return;
+  }
+  function applyEmbed() {
+    let url = document.getElementById('sheetUrlInput').value.trim();
+    if (!url) return;
+    if (url.includes('/edit') || url.includes('/view')) {
+      const match = url.match(/\/spreadsheets\/d\/([^\/]+)/);
+      if (match) url = 'https://docs.google.com/spreadsheets/d/' + match[1] + '/pubhtml?widget=true&headers=false';
+    }
+    const iframe = document.getElementById('sheetEmbed');
+    const placeholder = document.getElementById('embedPlaceholder');
+    const openLink = document.getElementById('openSheetLink');
+    iframe.src = url;
+    iframe.style.display = 'block';
+    placeholder.style.display = 'none';
+    const editUrl = url.replace('/pubhtml', '/edit').split('?')[0];
+    openLink.href = editUrl;
+    localStorage.setItem('tagtoo_sheet_url', url);
+  }
+  window.addEventListener('load', function() {
+    const saved = localStorage.getItem('tagtoo_sheet_url');
+    if (saved) {
+      document.getElementById('sheetUrlInput').value = saved;
+      applyEmbed();
+    }
+  });
+</script>
+</body>
+</html>
